@@ -12,11 +12,17 @@
     <Import Project="$(MSBuildThisFileDirectory)\BaseDirConfig.props" />
   </ImportGroup>
 
-  <ImportGroup Label="ProjectConfigurations">
+  <ImportGroup
+      Condition="'$(MSBuildProjectExtension)' == '.vcxproj'"
+      Label="ProjectConfigurations"
+  >
     <Import Project="Props\ProjectConfigs.props" />
   </ImportGroup>
 
-  <ImportGroup Label="PropertySheets">
+  <ImportGroup
+      Condition="'$(MSBuildProjectExtension)' == '.vcxproj'"
+      Label="PropertySheets"
+  >
     <Import Project="Props\Definitions.props" />
     <Import Project="Props\BuildOptions.props" />
   </ImportGroup>
