@@ -12,4 +12,13 @@
     <Import Project="$(MSBuildThisFileDirectory)\BaseDirConfig.props" />
   </ImportGroup>
 
+  <ImportGroup Label="ProjectConfigurations">
+    <Import Project="Props\ProjectConfigs.props" />
+  </ImportGroup>
+
+  <ImportGroup Label="PropertySheets">
+    <Import Project="Props\Definitions.props" />
+    <Import Project="Props\BuildOptions.props" />
+  </ImportGroup>
+
 </Project>
