@@ -12,19 +12,23 @@
     <Import Project="$(MSBuildThisFileDirectory)\BaseDirConfig.props" />
   </ImportGroup>
 
+  <PropertyGroup>
+    <_CurPropsDir>$(MSBuildThisFileDirectory)\Props</_CurPropsDir>
+  </PropertyGroup>
+
   <ImportGroup
       Condition="'$(MSBuildProjectExtension)' == '.vcxproj'"
       Label="ProjectConfigurations"
   >
-    <Import Project="Props\ProjectConfigs.props" />
+    <Import Project="$(_CurPropsDir)\VcxProjectConfigs.props" />
   </ImportGroup>
 
   <ImportGroup
       Condition="'$(MSBuildProjectExtension)' == '.vcxproj'"
       Label="PropertySheets"
   >
-    <Import Project="Props\Definitions.props" />
-    <Import Project="Props\BuildOptions.props" />
+    <Import Project="$(_CurPropsDir)\VcxDefinitions.props" />
+    <Import Project="$(_CurPropsDir)\VcxBuildOptions.props" />
   </ImportGroup>
 
 </Project>
