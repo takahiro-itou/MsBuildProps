@@ -8,25 +8,17 @@
   </PropertyGroup>
   <Import Project="$(_ParentProps)" Condition="Exists('$(_ParentProps)')" />
 
-  <ImportGroup Label="ProjectConfigurations">
+  <ImportGroup Label="CustomProps">
     <Import Project="$(MSBuildThisFileDirectory)\BaseDirConfig.props" />
   </ImportGroup>
 
-  <PropertyGroup>
+  <ImportGroup
+      Condition="'$(MSBuildProjectExtension)' == '.vcxproj'"
+      Label="CustomProps"
+  >
     <_CurPropsDir>$(MSBuildThisFileDirectory)\Props</_CurPropsDir>
-  </PropertyGroup>
 
-  <ImportGroup
-      Condition="'$(MSBuildProjectExtension)' == '.vcxproj'"
-      Label="ProjectConfigurations"
-  >
     <Import Project="$(_CurPropsDir)\VcxProjectConfigs.props" />
-  </ImportGroup>
-
-  <ImportGroup
-      Condition="'$(MSBuildProjectExtension)' == '.vcxproj'"
-      Label="PropertySheets"
-  >
     <Import Project="$(_CurPropsDir)\VcxDefinitions.props" />
     <Import Project="$(_CurPropsDir)\VcxBuildOptions.props" />
   </ImportGroup>
